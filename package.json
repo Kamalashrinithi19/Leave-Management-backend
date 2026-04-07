@@ -1,0 +1,25 @@
+{
+  "name": "leave-management-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Leave Management System",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "mysql2",
+    "leave-management"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.15.3"
+  }
+}
