@@ -20,7 +20,16 @@ const parseConnectionUrl = (urlString) => {
 };
 
 const getConnectionConfig = () => {
-  // Priority 1: Check for DATABASE_URL (Railway)
+  // Priority 1: Check for MYSQL_URL (Railway)
+  if (process.env.MYSQL_URL) {
+    const parsed = parseConnectionUrl(process.env.MYSQL_URL);
+    if (parsed) {
+      console.log(`Using Railway MYSQL_URL to connect to ${parsed.host}`);
+      return parsed;
+    }
+  }
+
+  // Priority 2: Check for DATABASE_URL (Railway)
   if (process.env.DATABASE_URL) {
     const parsed = parseConnectionUrl(process.env.DATABASE_URL);
     if (parsed) {
@@ -29,7 +38,7 @@ const getConnectionConfig = () => {
     }
   }
 
-  // Priority 2: Check for DB_URL
+  // Priority 3: Check for DB_URL
   if (process.env.DB_URL) {
     const parsed = parseConnectionUrl(process.env.DB_URL);
     if (parsed) {
@@ -38,7 +47,7 @@ const getConnectionConfig = () => {
     }
   }
 
-  // Priority 3: Use individual environment variables
+  // Priority 4: Use individual environment variables
   return {
     host: process.env.DB_HOST || "localhost",
     user: process.env.DB_USER || "root",
